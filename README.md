@@ -37,3 +37,18 @@
   3. **Boundary Test:** Time left: -10 mins (Invalid)
      **Result:** Prints "Invalid time! Must be between 1 and 180 minutes." and restarts the loop.
 - **Why does the order of the rules matter?** Validating each transport time immediately after user input prevents invalid negative numbers or unrealistic values from polluting the total travel sum and yielding false status results.
+
+
+## AI Usage Note ~week08
+- **AI Tool Used:** Antigravity (Gemini)
+- **Prompt Used:** "Explain the Week 08 Campus Cafe assignment step by step in a basic style."
+- **What did you change?** I created `data/menu.txt` and added `cafe.py`, `storage.py`, and `main.py` inside `week08`. I also tested all commands and verified that `orders.txt`, `report.txt`, and stock updates work properly.
+- **Tests:**
+  1. **Boundary Test (300 TRY):** Ordering `3 x C01` + `1 x T01` (Subtotal `300.00 TRY`) vs ordering `1 x C01` + `3 x C02` (Subtotal `295.00 TRY`).
+     **Result:** Subtotal `300.00 TRY` applied a `30.00 TRY` discount and gave `270.00 TRY` total; `295.00 TRY` gave `0.00 TRY` discount and `295.00 TRY` total.
+  2. **Input:** Entering `X99` as code and `abc` as quantity.
+     **Result:** Printed `Unknown code.` and `Enter a whole number.` without crashing.
+  3. **Input:** Adding `Z99|Juice|drink|10|5` to `menu.txt`.
+     **Result:** Printed `Skipped line 7: Z99|Juice|drink|10|5` and skipped the invalid line.
+- **Why three files?** `cafe.py` defines the `MenuItem` and `Order` classes, `storage.py` reads and writes the text files, and `main.py` handles the user menu and input. Splitting the program into three files is better than one long file because each file has one clear job, making the code easier to read and debug.
+
