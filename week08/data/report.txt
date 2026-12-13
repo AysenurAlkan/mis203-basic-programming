@@ -1,0 +1,9 @@
+Orders: 1
+Revenue: 190.00 TRY
+Average order: 190.00 TRY
+Best seller: Latte (2)
+Items sold by category:
+  coffee: 2
+  tea: 1
+  food: 0
+Low stock: none
